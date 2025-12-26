@@ -413,7 +413,7 @@ class AgentInstanceFactory:
         session_context_data.pop()
 
     def _modify_last_system_message(self, chat_history: List[ChatPrompt], agent_code: Optional[str]) -> None:
-        if not agent_code:
+        if not agent_code or self.switch_agent_by_scene:
             return
 
         role_prompt = self.get_role_prompt(agent_code)
