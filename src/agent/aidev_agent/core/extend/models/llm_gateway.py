@@ -84,6 +84,7 @@ class ChatModel(RawChatOpenAI, ApiGwMixin):
                 endpoint,
                 headers=self.default_headers,
                 json=data,
+                timeout=30,
             )
             resp.raise_for_status()
             result = resp.json()
