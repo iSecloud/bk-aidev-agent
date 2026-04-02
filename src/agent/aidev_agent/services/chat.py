@@ -164,7 +164,8 @@ class ChatCompletionAgent(BaseModel):
             )
         else:
             result = run_coro_sync(
-                agent_e.ainvoke({"input": messages[-1].content, "execute_kwargs": execute_kwargs}, cfg)
+                agent_e.ainvoke({"input": messages[-1].content, "execute_kwargs": execute_kwargs}, cfg),
+                timeout=execute_kwargs.invoke_timeout,
             )
             return_data = {
                 "choices": [{"delta": {"role": "assistant", "content": result["output"]}}],
